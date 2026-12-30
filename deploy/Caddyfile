@@ -1,0 +1,20 @@
+# Local stand-in for the production path rule: ^/api to the server, the rest to
+# the web app. It states the visitor's address itself, whatever the client sent.
+{
+	auto_https off
+	admin off
+}
+
+:8080 {
+	@api path /api/*
+	handle @api {
+		reverse_proxy server:3000 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle {
+		reverse_proxy web:3001 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+}

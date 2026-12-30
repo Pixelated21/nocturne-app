@@ -1,0 +1,137 @@
+{
+  "brand": "Nocturne",
+  "tagline": "Watch after dark.",
+  "palette": {
+    "void": "#080808",
+    "cream": "#F4EDE1",
+    "shockPink": "#FF1A6B",
+    "acidLime": "#CBFF00",
+    "electricYellow": "#FFE600",
+    "ultramarine": "#1A3CFF",
+    "bloodOrange": "#FF4D00"
+  },
+  "mark": "N monogram + film-strip notches + crescent moon",
+  "assets": [
+    {
+      "file": "nocturne-logo-primary-horizontal.svg",
+      "usage": "Navbar, email header, documents",
+      "background": "transparent",
+      "type": "base"
+    },
+    {
+      "file": "nocturne-logo-primary-horizontal-accent.svg",
+      "usage": "Primary lockup with shock-pink crescent + terminal E",
+      "background": "transparent",
+      "type": "accent"
+    },
+    {
+      "file": "nocturne-logo-secondary-stacked.svg",
+      "usage": "Splash, hero, posters",
+      "background": "transparent",
+      "type": "base"
+    },
+    {
+      "file": "nocturne-logo-secondary-stacked-accent.svg",
+      "usage": "Splash/hero accent",
+      "background": "transparent",
+      "type": "accent"
+    },
+    {
+      "file": "nocturne-logomark.svg",
+      "usage": "Icon-only placements",
+      "background": "transparent",
+      "type": "base"
+    },
+    {
+      "file": "nocturne-logomark-accent.svg",
+      "usage": "Icon with shock-pink crescent cut fill",
+      "background": "transparent",
+      "type": "accent"
+    },
+    {
+      "file": "nocturne-logomark-small.svg",
+      "usage": "16–32px favicon/UI",
+      "background": "transparent",
+      "type": "base",
+      "dimensions": "optimized for 16–32px"
+    },
+    {
+      "file": "nocturne-wordmark.svg",
+      "usage": "Editorial/minimal headers",
+      "background": "transparent",
+      "type": "base"
+    },
+    {
+      "file": "nocturne-wordmark-accent.svg",
+      "usage": "Wordmark with shock-pink terminal E",
+      "background": "transparent",
+      "type": "accent"
+    },
+    {
+      "file": "nocturne-app-icon.svg",
+      "usage": "App icon / PWA / avatar tile",
+      "background": "filled #080808",
+      "type": "app-icon"
+    },
+    {
+      "file": "nocturne-app-icon-light.svg",
+      "usage": "Light app icon tile",
+      "background": "filled #F4EDE1",
+      "type": "app-icon"
+    },
+    {
+      "file": "nocturne-logo-black.svg",
+      "usage": "Monochrome print",
+      "background": "transparent",
+      "type": "monochrome"
+    },
+    {
+      "file": "nocturne-logo-white.svg",
+      "usage": "Dark surfaces monochrome",
+      "background": "transparent",
+      "type": "monochrome"
+    },
+    {
+      "file": "nocturne-logo-dark-mode.svg",
+      "usage": "Dark UI",
+      "background": "transparent",
+      "type": "dark-mode"
+    },
+    {
+      "file": "nocturne-logo-light-mode.svg",
+      "usage": "Light UI",
+      "background": "transparent",
+      "type": "light-mode"
+    },
+    {
+      "file": "nocturne-badge.svg",
+      "usage": "Seal/sticker",
+      "background": "transparent",
+      "type": "base"
+    },
+    {
+      "file": "nocturne-badge-accent.svg",
+      "usage": "Seal with shock-pink status dot",
+      "background": "transparent",
+      "type": "accent"
+    },
+    {
+      "file": "nocturne-watermark.svg",
+      "usage": "Overlay at low opacity",
+      "background": "transparent",
+      "type": "watermark"
+    },
+    {
+      "file": "nocturne-logomark-shock-pink.svg",
+      "usage": "Solid shock-pink mark",
+      "background": "transparent",
+      "type": "accent"
+    },
+    {
+      "file": "nocturne-logomark-acid-lime.svg",
+      "usage": "Solid acid-lime mark",
+      "background": "transparent",
+      "type": "accent"
+    }
+  ]
+}

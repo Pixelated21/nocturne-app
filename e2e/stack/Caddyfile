@@ -1,0 +1,32 @@
+# TEST ONLY. As deploy/Caddyfile, but a spec may name its own address, so that
+# each journey has its own rate limit. The second port is the live-mode pair.
+{
+	auto_https off
+	admin off
+}
+
+(app) {
+	map {header.X-Real-IP} {visitor} {
+		""      {remote_host}
+		default {header.X-Real-IP}
+	}
+	@api path /api/*
+	handle @api {
+		reverse_proxy {args[0]}:3000 {
+			header_up X-Real-IP {visitor}
+		}
+	}
+	handle {
+		reverse_proxy {args[1]}:3001 {
+			header_up X-Real-IP {visitor}
+		}
+	}
+}
+
+:8080 {
+	import app server web
+}
+
+:8081 {
+	import app server-live web-live
+}

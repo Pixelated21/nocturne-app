@@ -1,0 +1,9 @@
+title = "Nocturne"
+
+[extend]
+useDefault = true
+
+# The WebSocket handshake test sends base64("the sample nonce"), the example from RFC 6455.
+[[allowlists]]
+description = "RFC 6455 sample nonce"
+regexes = ['''dGhlIHNhbXBsZSBub25jZQ==''']

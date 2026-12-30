@@ -1,0 +1,46 @@
+{
+  "name": "@nocturne/server",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc --noEmit",
+    "compile": "bun build --compile --minify --sourcemap --bytecode ./src/index.ts --outfile server",
+    "dev": "bun run --hot src/index.ts",
+    "start": "bun dist/index.mjs"
+  },
+  "dependencies": {
+    "@nocturne/auth": "workspace:*",
+    "@nocturne/db": "workspace:*",
+    "@nocturne/env": "workspace:*",
+    "@sinclair/typebox": "^0.34.49",
+    "better-auth": "catalog:",
+    "csv-parse": "^6",
+    "drizzle-orm": "^0.45.2",
+    "elysia": "catalog:",
+    "yauzl": "^3",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@nocturne/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "@types/yauzl": "^3.4.0",
+    "tsdown": "^0.22.3",
+    "typescript": "catalog:"
+  },
+  "exports": {
+    "./app": "./src/app.ts",
+    "./reviews": "./src/modules/reviews/types.ts",
+    "./lists": "./src/modules/lists/types.ts",
+    "./friends": "./src/modules/friends/types.ts",
+    "./activity": "./src/modules/activity/types.ts",
+    "./imports": "./src/modules/imports/types.ts",
+    "./parties": "./src/modules/parties/types.ts",
+    "./protocol": "./src/realtime/protocol.ts",
+    "./notifications": "./src/modules/notifications/types.ts",
+    "./errors": "./src/http/errors.ts",
+    "./catalog": "./src/modules/catalog/types.ts",
+    "./titles": "./src/modules/titles/types.ts",
+    "./tracking": "./src/modules/tracking/types.ts"
+  }
+}

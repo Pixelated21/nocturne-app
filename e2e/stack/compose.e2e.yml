@@ -1,0 +1,50 @@
+# TEST ONLY, on top of docker-compose.yml: the same images, plus a live-mode pair
+# whose TMDB is a local fake. Run by `bun run test:e2e:stack`.
+services:
+  proxy:
+    ports:
+      - "127.0.0.1:3204:8081"
+    volumes:
+      - ./e2e/stack/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      web-live:
+        condition: service_healthy
+
+  postgres:
+    volumes:
+      - ./e2e/stack/live-database.sql:/docker-entrypoint-initdb.d/live-database.sql:ro
+
+  server-live:
+    extends:
+      file: docker-compose.yml
+      service: server
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-password}@postgres:5432/nocturne_live
+      CATALOG_MODE: live
+      # The fake's key, not a real one.
+      TMDB_API_KEY: ${FAKE_TMDB_KEY:?}
+      TMDB_API_URL: http://127.0.0.1:8787/3
+      TMDB_TIMEOUT_MS: "300"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web-live:
+    extends:
+      file: docker-compose.yml
+      service: web
+    environment:
+      INTERNAL_API_URL: http://server-live:3000
+      PUBLIC_ORIGIN: http://localhost:3204
+    depends_on:
+      server-live:
+        condition: service_healthy
+
+  # Shares server-live's loopback, so the fake stays bound to 127.0.0.1.
+  fake-tmdb:
+    image: oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61
+    network_mode: service:server-live
+    volumes:
+      - ./tests/support:/fake/tests/support:ro
+      - ./e2e/stack/fake-tmdb.ts:/fake/e2e/stack/fake-tmdb.ts:ro
+    command: ["bun", "/fake/e2e/stack/fake-tmdb.ts"]
