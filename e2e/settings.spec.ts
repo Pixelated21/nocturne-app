@@ -60,6 +60,8 @@ test("S19 privacy, blocked people, sessions, password and deletion", async ({ pa
 	const id = ((await (await other.request.get(`${web}/api/me`)).json()) as { user: { id: string } }).user.id;
 	expect((await page.request.put(`${web}/api/blocks/${id}`, { headers: { origin: web } })).status()).toBe(200);
 	// The same account on another device.
+	// Leave the app first: an open page redirects when its session goes, which aborts the next navigation.
+	await other.goto("about:blank");
 	await other.context().clearCookies();
 	await goto(other, "/login");
 	await other.getByLabel("Email").fill(`s19-${handle}@example.test`);
